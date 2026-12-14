@@ -50,6 +50,24 @@ The earlier template fix, now pushed (bilayers-auto-container `cfec6a3`): `bilay
 NaN cells as different from NaN (CellProfiler writes `nan` for measurements of objects without
 children). The fix and a test are uncommitted in bilayers-auto-container.
 
+### Template pinned to v0.1.0 (2026-12-14)
+
+With AI assistance (Claude Code), for
+[bilayers-auto-container#6](https://github.com/NL-BioImaging/bilayers-auto-container/issues/6): the
+template was installed from its default branch, so rebuilding a release tag later could give a
+different image and RO-Crate. It is now pinned to its first release.
+
+| Change | What it does |
+|---|---|
+| `Dockerfile`, `requirements-dev.txt` | Install `bilayers-auto-container` at `@v0.1.0` (was: the default branch). That release requires `fair-metadata-integration>=0.16.0`; `bilayers-schema` stays unpinned upstream. |
+| `.claude/skills/update-workflow/SKILL.md` | The template's v0.1.0 `workflow-files/`: keep the template pinned to a release tag, and move it in both files together. |
+
+Verified on Windows (Docker 29.10.1): `bilayers-auto validate config.yaml --slurm` no issues;
+`pytest -m "not container"` 8 passed; `pytest -m container` passed (image rebuilt; it has
+bilayers-auto-container `505bd34` = `v0.1.0` and fair-metadata-integration 0.16.0);
+`./run.sh tests/data/in <out>`: `Nuclei`, `Cells`, `Cytoplasm` and `Aggregates.csv` identical to
+`tests/data/expected`. No change in results.
+
 ### Test data
 
 From the source's workflow, as no test data comes with it: the sample job of the
