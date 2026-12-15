@@ -33,7 +33,7 @@ RUN python -m pip install uv \
     && uv pip install --no-cache --python /opt/bilayers/bin/python --override /tmp/uv-overrides.txt \
        --only-binary :all: --no-binary bilayers-auto-container --no-binary bilayers-schema \
        --no-binary pytest-logging \
-       "bilayers-auto-container @ git+https://github.com/NL-BioImaging/bilayers-auto-container.git@v0.1.0" \
+       "bilayers-auto-container @ git+https://github.com/NL-BioImaging/bilayers-auto-container.git@v0.2.0" \
     && chmod -R a+rX /opt/bilayers /opt/uv-python
 
 COPY config.yaml wrapper.py /app/

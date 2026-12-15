@@ -68,6 +68,21 @@ bilayers-auto-container `505bd34` = `v0.1.0` and fair-metadata-integration 0.16.
 `./run.sh tests/data/in <out>`: `Nuclei`, `Cells`, `Cytoplasm` and `Aggregates.csv` identical to
 `tests/data/expected`. No change in results.
 
+### Template v0.2.0 (2026-12-15)
+
+With AI assistance (Claude Code), for
+[biomero-workflows#3](https://github.com/NL-BioImaging/biomero-workflows/issues/3).
+
+| Change | What it does |
+|---|---|
+| `Dockerfile`, `requirements-dev.txt` | Install `bilayers-auto-container` at `@v0.2.0` (was `@v0.1.0`). v0.2.0 adds label-output handling (`output_labels_only`) for outputs with `subtype: [label]`; this workflow's only output is measurement tables, so nothing else changes and it has no `output_labels_only` parameter. |
+
+Verified on Windows (Docker 29.10.1): `bilayers-auto validate config.yaml --slurm` no issues;
+`pytest` 9 passed, including the container tests (image rebuilt; it has bilayers-auto-container
+0.2.0); `./run.sh tests/data/in <out>`: the Nuclei, Cells, Cytoplasm and Aggregates tables and the
+pipeline match `tests/data/expected` (`bilayers-auto compare` differs only in the run-specific
+timestamp and execution-time columns, which the tests leave out). No change in results.
+
 ### Test data
 
 From the source's workflow, as no test data comes with it: the sample job of the
