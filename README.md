@@ -117,6 +117,11 @@ metric_channels: "1,2"
 nuclei_mask_suffix: _nuclei
 ```
 
+To run again with an earlier run's values, give its `parameters.yaml` (every output folder has one):
+`./run.sh images/ more-results/ --params results/parameters.yaml`. Arguments on the command line still
+win, e.g. to change one value, and the output folder is the new run's. With `docker run`, mount the
+earlier output folder and give it as `--params` (template v0.3.0).
+
 **Inputs and outputs**: the input folder holds, per image, the image and its three label masks
 (see *What you need*), as OME-TIFF/TIFF or OME-Zarr. The output folder gets the tables and the
 pipeline copy (see *Outputs*) plus the RO-Crate: `ro-crate-metadata.json`, `config.yaml`,
